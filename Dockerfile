@@ -1,11 +1,13 @@
-FROM node:20-bookworm-slim
+
+FROM node:20-bookworm
 
 WORKDIR /app
 
-RUN set -eux; \
-    apt-get update; \
-    apt-get install -y --no-install-recommends \
+# System dependencies for native Node modules
+RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
+    make \
+    g++ \
     pkg-config \
     build-essential \
     libcairo2-dev \
@@ -14,18 +16,22 @@ RUN set -eux; \
     libjpeg-dev \
     libgif-dev \
     librsvg2-dev \
-    ; \
-    rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/*
 
+# Copy package configuration
 COPY package.json ./
-COPY sifu_database/postinstall.js ./sifu_database/postinstall.js
+
+# Install Node dependencies
 RUN npm install --legacy-peer-deps --no-audit --no-fund \
     && npm rebuild sqlite3 --build-from-source \
     && npm cache clean --force
 
+# Copy project files
 COPY . .
 
+ENV NODE_ENV=production
 ENV PORT=5000
+
 EXPOSE 5000
 
-CMD ["node", "index.js"]
+CMD ["npm", "start"]
