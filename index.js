@@ -1,8 +1,15 @@
 
 const { spawn } = require("child_process");
-const log = require("./core/logger/log.js");
+
+console.log("================================");
+console.log("YVETTE STARTING...");
+console.log("Node version:", process.version);
+console.log("Working directory:", __dirname);
+console.log("================================");
 
 function startProject() {
+    console.log("Launching Goat.js...");
+
     const child = spawn("node", ["Goat.js"], {
         cwd: __dirname,
         stdio: "inherit",
@@ -10,12 +17,12 @@ function startProject() {
     });
 
     child.on("error", (err) => {
-        log.info("Failed to start project:", err);
+        console.error("START ERROR:", err);
     });
 
     child.on("close", (code) => {
-        log.info("Project stopped with code:", code);
-        log.info("Project restarting...");
+        console.log("Goat.js exited with code:", code);
+        console.log("Restarting in 3 seconds...");
 
         setTimeout(startProject, 3000);
     });
