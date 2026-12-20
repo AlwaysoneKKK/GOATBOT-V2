@@ -25,22 +25,22 @@
     "whitelistUsers": []
   },
   "adminBot": [
-    "61593842032751"
+    "61593674450770"
   ],
   "premiumUsers": [
-    "61593842032751"
+    "61593674450770"
   ],
   "devUsers": [
-    "61593842032751"
+    "61593674450770"
   ],
-  "feeCollectorUID": "61593842032751",
+  "feeCollectorUID": "61593674450770",
   "feeCollectorUID_note": "All money spent by users on commands (requiredMoney) will be added to this UID's wallet. Set to empty string to disable.",
   "notes_premiumUsers": "List of user IDs with premium access (role 3)",
   "notes_devUsers": "List of developer IDs with full access (role 4)",
   "whiteListMode": {
     "enable": true,
     "whiteListIds": [
-      "61593842032751"
+      "61593674450770"
     ],
     "notes": "if you enable this feature, only the ids in the whiteListIds list can use the bot"
   },
